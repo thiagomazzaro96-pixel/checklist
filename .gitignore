@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+checklist_data.json
+tests/tmp_checklist_data.json

@@ -35,6 +35,20 @@ class ChecklistTests(unittest.TestCase):
         items = checklist.load_items()
         self.assertEqual(items, [{"text": "Test", "done": True}])
 
+    def test_done_item_marks_correct_item(self):
+        checklist.add_item("Buy milk")
+        checklist.add_item("Walk the dog")
+        checklist.done_item(1)
+        items = checklist.load_items()
+        self.assertTrue(items[0]["done"])
+        self.assertFalse(items[1]["done"])
+
+    def test_done_item_invalid_index_is_noop(self):
+        checklist.add_item("Buy milk")
+        checklist.done_item(5)
+        items = checklist.load_items()
+        self.assertFalse(items[0]["done"])
+
 
 if __name__ == "__main__":
     unittest.main()
